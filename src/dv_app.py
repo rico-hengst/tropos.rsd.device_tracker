@@ -13,14 +13,23 @@ import sys
 import pandas as pd
 import numpy as np
 from jinja2 import Environment
-
+# import logging
+# logging.basicConfig(level=logging.WARNING)
 
 import hashlib
 import secrets
 
-# import logging
-# logging.basicConfig(level=logging.WARNING)
+# test python version
+import sys
+if sys.version_info < (3, 11):
+    print(f"Python 3.11 or higher is required. Current version: {sys.version}")
+    sys.exit(1)
+
+# import and in init local modules
 import dv_config
+
+# provide timer function
+from dv_config import timer
 # Initialize the logger once in the main entry point
 logger = dv_config.setup_logger()
 # get ENV variables
@@ -77,6 +86,7 @@ app.jinja_env.filters['string_is_url'] = string_is_url
 
 # DT API
 @app.route("/api-json", methods=["GET"])
+@timer
 def apijson():
     logger.debug("API json page")
     your_requests = request.args.to_dict()
@@ -92,6 +102,7 @@ def apijson():
 
 # DT API SVG
 @app.route("/api-vis", methods=["GET"])
+@timer
 def apivis():
     logger.debug("API vis page")
     your_requests = request.args.to_dict()
@@ -114,6 +125,7 @@ def apivis():
 
 # DT API TAB
 @app.route("/api-tab", methods=["GET"])
+@timer
 def apitab():
     logger.debug("API tab page")
     your_requests = request.args.to_dict()
@@ -140,6 +152,7 @@ def apitab():
 
 # Add device, authorized admin only
 @app.route("/add/device", methods=["GET"])
+@timer
 def add_device():
     logger.debug("Add device page")
     username = None
@@ -186,6 +199,7 @@ def add_device():
     
 # Handle add device, authorized admin only
 @app.route("/handle/add/device", methods=["GET"])
+@timer
 def handle_add_device():
     logger.debug("Handle add device page")
     username = None
@@ -226,6 +240,7 @@ def handle_add_device():
 
 # Add history, authorized only
 @app.route("/add/history", methods=["GET"])
+@timer
 def add_history():
     logger.debug("Add history page")
     username = None
@@ -285,6 +300,7 @@ def add_history():
 
 # Handle add history
 @app.route("/handle/add/history", methods=["GET"])
+@timer
 def handle_add_history():
     logger.debug("Handle add history page")
     username = None
@@ -313,6 +329,7 @@ def handle_add_history():
         
 # Add history, authorized only
 @app.route("/add/calibration", methods=["GET"])
+@timer
 def add_calibration():
     logger.debug("Add calibration page")
     username = None
@@ -366,6 +383,7 @@ def add_calibration():
 
 # Handle add calibration
 @app.route("/handle/add/calibration", methods=["GET"])
+@timer
 def handle_add_calibration():
     logger.debug("Handle add calibration page")
     username = None
@@ -403,12 +421,14 @@ def handle_add_calibration():
 ###################################### LOGIN STUFF
 # Route for the login page (GET only)
 @app.route('/login', methods=['GET'])
+@timer
 def login():
     logger.debug("Login page")
     return render_template('login.html')
 
 # Route for handling login form submission (POST only)
 @app.route('/login', methods=['POST'])
+@timer
 def handle_login():
     logger.debug("Handle login page")
     if request.method == 'POST':
@@ -445,6 +465,7 @@ def handle_login():
 
 # Dashboard route (non-protected)
 @app.route("/")
+@timer
 def index():
     logger.debug("Index page")
     if 'username' in session:
@@ -457,6 +478,7 @@ def index():
 
 # Logout route
 @app.route('/logout')
+@timer
 def logout():
     logger.debug("Logout page")
     session.pop('username', None)
@@ -466,6 +488,7 @@ def logout():
 
 # Registration route (optional)
 @app.route('/register', methods=['GET', 'POST'])
+@timer
 def register():
     logger.debug("Register page")
     # handle only admin is allowed for that
@@ -516,5 +539,6 @@ def register():
 
     
 
-if __name__ == "__main__":
-  app.run(HOST_NAME, HOST_PORT,debug=True)
+
+
+

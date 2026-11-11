@@ -12,9 +12,12 @@ logger = dv_config.setup_logger()
 # get ENV variables
 APP_CONFIG_PATH_CONTENT = dv_config.get_APP_CONFIG_PATH()
 
+# provide timer function
+from dv_config import timer
 
 # test if nested dict has keys
 # see https://stackoverflow.com/questions/43491287/elegant-way-to-check-if-a-nested-key-exists-in-a-dict
+@timer
 def keys_exists(element, *keys):
     '''
     Check if *keys (nested) exists in `element` (dict).
@@ -39,7 +42,7 @@ def keys_exists(element, *keys):
     #logger.debug("All nested keys exists")
     return True
 
-
+@timer
 def sort_continuous_history():
 
     # read json file
@@ -99,6 +102,7 @@ def sort_continuous_history():
 
 
 # AI: Function to filter the 'fails' list inside a record
+@timer
 def filter_created(data,my_filter):
 
     # delete column 
@@ -290,12 +294,10 @@ def filter_created(data,my_filter):
 
 
 
-
+@timer
 def select_history(my_filter):
     # read json file
     
-    json_file= "../config/device_tracker.json"
-    json_file= "../config/device_tracker_imported.json"
     json_file = APP_CONFIG_PATH_CONTENT["device_tracker_file"]
 
     logger.info("Start query from json_file: " + json_file)
@@ -321,10 +323,9 @@ def select_history(my_filter):
     logger.debug("Filtered data " + str(filtered_data))
     return filtered_data
 
-
+@timer
 def select_calibration(my_filter):
-    json_file= "../config/device_tracker.json"
-    json_file= "../config/device_tracker_imported.json"
+
     json_file = APP_CONFIG_PATH_CONTENT["device_tracker_file"]
 
     logger.info("Start query from json_file: " + json_file)
@@ -385,8 +386,8 @@ def select_calibration(my_filter):
 # get unique list of
 # * locations (nested dict) -> scan of all history records
 # * class(es) level0 -> scan of all metadata records
+@timer
 def get_lookup_content(keyword):
-    json_file= "../config/device_tracker_imported.json"
     json_file = APP_CONFIG_PATH_CONTENT["device_tracker_file"]
 
     logger.info("Start get_lookup_content of " + keyword + ": " + json_file)

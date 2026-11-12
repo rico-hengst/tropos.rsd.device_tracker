@@ -34,7 +34,7 @@
 
 <!-- ABOUT THE PROJECT -->
 ## About The Project
-[![Python][python.org]][python-url] [![Flask][flask.python]][flask-url] [![Bootstrap][Bootstrap.com]][Bootstrap-url] [![JQuery][JQuery.com]][JQuery-url]
+[![Python][python.org]][python-url] [![Flask][flask.python]][flask-url] [![Bootstrap][Bootstrap.com]][Bootstrap-url] [![s][D3.js]][D3-url]
 
 
 Device tracker is the name of a Python Flask App that provide some services to track the location history of mobile research devices.
@@ -58,13 +58,34 @@ Assumption:
 
 1. Clone the repo
 
-   ```sh
+   ```bash
    git clone https://github.com:rico-hengst/tropos.rsd.device_tracker.git <your_project_directory>
+
+   # enter directory
+   cd <your_project_directory>
    ```
 2. Install Python env and packages
+    * via conda
 
-   ```sh
+   ```bash
+   # create python env and install packages
    conda create --name myenv --file environment.yml
+
+   # activate env
+   conda activate myenv
+   ```
+
+   * via venv
+
+   ```bash
+   # Create a new venv
+   python -m venv myenv
+
+   # Activate it
+   source myenv/bin/activate
+
+   # Install from requirements
+   pip install -r requirements.txt
    ```
 
 ### Config
@@ -115,6 +136,10 @@ Assumption:
 * local test server
 
 ```bash
+# enter directory
+cd <your_project_directory>/src
+
+# execute flask application
 export APP_CONFIG_PATH=../config/dv.config; flask --debug --app dv_app.py run --host 0.0.0.0 --port 5555
 ```
 * via system service file
@@ -122,21 +147,27 @@ export APP_CONFIG_PATH=../config/dv.config; flask --debug --app dv_app.py run --
 ```bash
 cd <your_project_directory>/src/system.d_service
 
-# follow the instructions to install test server
-# create and install service
-./create_systemd_flask_service.sh -h
+# follow the instructions to install service unit file: test server or unicorn balancer
+# get help
+./create_systemd_service.sh -h
 
-# follow the instructions to install service via gunicorn balancer
-# create and install service
-./create_systemd_gunicorn_service.sh -h
+# create service file
+./create_systemd_service.sh ...
+
+# follow the instructions to install the service
 ```
 
 
 
 ### Usage: Import
-Import device tracker data from old TROPOS device tracker.
+Import device tracker records from old TROPOS device tracker.
 
-```export APP_CONFIG_PATH=../config/dv.config; python importer.py```
+Keep in mind, the script will overwrite **already existing device records** in the device_tracker_improved appplication by the device records with the identic key names taken from the old device tracker [rsd2 device tracker](https://rsd2.tropos.de/device-tracking/api).
+
+```bash
+cd <your_project_directory>/src
+export APP_CONFIG_PATH=../config/dv.config; python importer.py
+```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -196,41 +227,41 @@ An API is provided to access the data, see later on.
 * Each record of the data has a key with the unique keyname of the device.
 ```json
 {
-    "device_keyname":
-      {
+    "<device_keyname>":
+    {
         "calibration": [],
         "history": [],
-        "metadata": {  }
-      }
+        "metadata": { }
+    }
 }
 ```
 
 * The metadata sub-record contains several common info to the device. The structure of the metadata part is defined at [config/schema_device.json](config/schema_device.json).
 ```json
-    "metadata":
-      {
-        "class":                [ARRAY of STRINGS],
-        "created":              TIMESTAMP,
-        "description":           STRING,
-        "device_manufacturer" : {},
-        "device_model":         {},
-        "is_platforn":          BOOLEAN,
-        "name":                 STRING,
-        "owner":                {}
-      }
+"metadata":
+{
+    "class":                [ARRAY of STRINGS],
+    "created":              TIMESTAMP,
+    "description":           STRING,
+    "device_manufacturer" : {},
+    "device_model":         {},
+    "is_platforn":          BOOLEAN,
+    "name":                 STRING,
+    "owner":                {}
+}
 ```
 * the structure of the metadata sub-sub-records ```device_manufacturer, device_model, owner``` you will find at the data structure example below
 * to provide and label multiple unique serial and inventory numbers, the keys ```metadata.device_model.serial, metadata.owner.inv``` should be used in that way
-```
-metadata.device_model.serial:
+```json
+# metadata.device_model.serial:
 {
     "MyUniqueLabel":"1239943DH991",
     "SerialID":"PL213441",
        ...
 }
 ```
-```
-metadata.owner.inv:
+```json
+# metadata.owner.inv:
 {
     "MyUniqueLabel":"888131",
     ...
@@ -240,6 +271,7 @@ metadata.owner.inv:
 * The calibration part contains a list of already realized calibrations of the device. The structure of the calibration record is defined at [config/schema_calibration.json](config/schema_calibration.json).
 * Example
 ```json
+# full example of a single device record
 {
     "ms-21_sn445566a": {
         "metadata": {
@@ -379,3 +411,5 @@ metadata.owner.inv:
 [python-url]: https://www.python.org/
 [flask.python]: https://img.shields.io/badge/Python-flask-blue
 [flask-url]: https://github.com/pallets/flask
+[D3.js]: https://img.shields.io/badge/D3.JS-%23000000.svg?style=flat&logo=D3&logoColor=#ff823e
+[D3-url]: https://d3js.org/

@@ -208,8 +208,9 @@ The API keywords are (\*=case in-sensitive, match substring) :
 
 ### Authors
 
-* AK [![ORCID iD](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0006-0981-5865)
 * RH [![ORCID iD](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-8994-5868)
+* AK [![ORCID iD](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0006-0981-5865)
+
 
 
 
@@ -217,7 +218,7 @@ The API keywords are (\*=case in-sensitive, match substring) :
 ### Copyright and license [![GNU V3][license.shield]][license-url]
 This application is free software, licensed under GNU v3.0.
 
-## Details
+## Appendix
 
 ### Data structure
 

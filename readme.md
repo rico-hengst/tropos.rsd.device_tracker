@@ -69,45 +69,12 @@ Assumption:
 
 ### Config
 
-* Default config file: ```config/dv.config```
-  * you can use the file as it is or create another one somewhere else
-  * make sure that the content and structure is based on the default config
-  * the config file contains preference about the logging and the name path name of the device tracker data file, etc.
-  ```json
-  {
-      "user_credentials_file"   : "../config/users.json",
-      "device_tracker_file"     : "../config/device_tracker_imported.json",
-      "logfile"                 : "../log/lucky.log",
-      "loglevel_STDOUT"         : "DEBUG",
-      "loglevel_LOGFILE"        : "DEBUG"
-  }
-  ```
-* When starting the application, the ENV variable "APP_CONFIG_PATH" should be exported
+* default config file: config/dv.config
+* you can use the file as it is or create another one somewhere else
+    * make sure that the content and structure is based on the default config
+* when starting the application, the ENV variable "APP_CONFIG_PATH" should be exported
     * that ENV variable contains the name of the config file that will be used
-
-* The user management is based on the ```user_credential_file```, in principle two user groups exists: admin, default user(s).
-  * The add/edit options of device tracker records will be administed by the ```class_edit_roles``` as individual user access right. The user is able to add/edit devices, history, and calibration records if his  ```class_edit_roles``` contains the related ```class```[0] attribute (see metadata sub-record at the full json example somes lines below).
-  ```json
-  {
-    "users": {
-      "admin": {
-        "password_hash": "sha256:...",
-        "salt": "...",
-        "class_edit_roles": [
-          "lidar",
-          "radar",
-          ...
-        ],
-        "access": "readwrite"
-      },
-      "rsd-car": {
-        ...
-      },
-      ...
-  ```
-  * Please make sure that a user "admin" exists. Some add features are tailored to this user.
-
-**NOTE**: in case of live application do modify the name of the ```config file``` and the name of the ```user_credentials_file``` and make sure that files are not part of that repository
+    * the config file contains preference about the logging and the name path name of the device tracker data file, etc.
 
 
 ### Usage: Start the application
@@ -134,34 +101,6 @@ Import device tracker data from old TROPOS device tracker.
 * register new user accounts
     * via web: user "admin", see navbar +1 button
     * via cmd: ```export APP_CONFIG_PATH=../config/dv.config; python -c "import fhelper; fhelper.add_user('testuser','my_password')"```
-
-
-### Usage: API
-
-Via the API you will get a reduced list of devices and their filtered history records.
-Each returned device includes all related metadata and all related calibration records.
-
-The API output options are
-* json format [http???/api-json](http://127.0.0.1:5555/api-json)
-* visualisation [http???/api-vis](http://127.0.0.1:5555/api-vis)
-* html rendered table [http???/api-tab](http://127.0.0.1:5555/api-tab)
-
-The API keywords are (\*=case in-sensitive, match substring) :
-* device\*
-* locationname\*
-* country
-* campaign\*
-* platform\*
-* uuid (device->history)
-* class0\* (check first element in class array)
-* class\* (check all elements in array)
-* pid\* (dervice pid)
-* date
-    * case single date: date=2026-11-17+18%3A24
-    * case two dates: date=2026-11-17+18%3A24&date=2026-11-16+18%3A24
-
-
-
 
 
 ### Authors
@@ -194,40 +133,29 @@ An API is provided to access the data, see later on.
 }
 ```
 
-* The metadata sub-record contains several common info to the device. The structure of the metadata part is defined at [config/schema_device.json](config/schema_device.json).
-```json
-    "metadata":
-      {
-        "class":                [ARRAY of STRINGS],
-        "created":              TIMESTAMP,
-        "description":           STRING,
-        "device_manufacturer" : {},
-        "device_model":         {},
-        "is_platforn":          BOOLEAN,
-        "name":                 STRING,
-        "owner":                {}
-      }
-```
-* the structure of the metadata sub-sub-records ```device_manufacturer, device_model, owner``` you will find at the data structure example below
-* to provide and label multiple unique serial and inventory numbers, the keys ```metadata.device_model.serial, metadata.owner.inv``` should be used in that way
+* The device record consists of three parts.
+    * The metadata part contains several common info to the device. The structure of the metadata part is defined at [config/schema_device.json](config/schema_device.json).
+      * keep in mind to put one or multiple serial number(s) of the device to the sub-dict
 ```
 metadata.device_model.serial:
-{
-    "MyUniqueLabel":"1239943DH991",
-    "SerialID":"PL213441",
+  {
+          "MyUniqueLabel":"1239943DH991",
+          "SerialID":"PL213441",
        ...
-}
+  }
 ```
+      * keep in mind to put one or multiple owner related id's ore inventory numbers to the sub-dict
 ```
 metadata.owner.inv:
-{
-    "MyUniqueLabel":"888131",
-    ...
-}
-```
-* The history part contains a list of location information where the instrument took the measurements. The structure of the history record is defined at [config/schema_history.json](config/schema_history.json).
-* The calibration part contains a list of already realized calibrations of the device. The structure of the calibration record is defined at [config/schema_calibration.json](config/schema_calibration.json).
+        {
+             "MyUniqueLabel":"888131",
+             ...
+        }
+      ```
+    * The history part contains a list of location information where the instrument took the measurements. The structure of the history record is defined at [config/schema_history.json](config/schema_history.json).
+    * The calibration part contains a list of already realized calibrations of the device. The structure of the calibration record is defined at [config/schema_calibration.json](config/schema_calibration.json).
 * Example
+
 ```json
 {
     "ms-21_sn445566a": {

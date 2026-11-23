@@ -1,29 +1,29 @@
 {
-  "users": {
-    "admin": {
-      "password_hash": "sha256:fb5402aa9a9095d24538a9b5cd171c65d4692010d02abaa0c405060ff541d2dd:dc253eb5bda1e05dd58300f04d284afe8068371121b9aea0f0a367d7e9e71677",
-      "salt": "dc253eb5bda1e05dd58300f04d284afe8068371121b9aea0f0a367d7e9e71677",
-      "class_edit_roles": [
-        "lidar",
-        "radar"
-      ],
-      "access": "readwrite"
-    },
-    "rsd-car@tropos.de": {
-      "password_hash": "sha256:f534ca78979286640ae86c43277dbaa17aa2046c7cc8d14615fc1827f533b9d3:11b3a943008e503ff2abe2ad1af80c9f768a12fdb5d7804514cc11db119cb26b",
-      "salt": "11b3a943008e503ff2abe2ad1af80c9f768a12fdb5d7804514cc11db119cb26b",
-      "class_edit_roles": [
-        "radiation"
-      ],
-      "access": "readwrite"
-    },
-    "test": {
-      "password_hash": "sha256:8c9f4cc2b46499c22b51337a4122d5162dde124348bf3b0d781ab1bc93b9dffb:ed19a05f09271c165cb23ea6562cbfc261bea59ab8fd55b8c0ebd28fa94138e1",
-      "salt": "ed19a05f09271c165cb23ea6562cbfc261bea59ab8fd55b8c0ebd28fa94138e1",
-      "class_edit_roles": [
-        "radiation"
-      ],
-      "access": "readwrite"
+    "users": {
+        "admin": {
+            "password_hash": "sha256:fb5402aa9a9095d24538a9b5cd171c65d4692010d02abaa0c405060ff541d2dd:dc253eb5bda1e05dd58300f04d284afe8068371121b9aea0f0a367d7e9e71677",
+            "salt": "dc253eb5bda1e05dd58300f04d284afe8068371121b9aea0f0a367d7e9e71677",
+            "class_edit_roles": [
+                "lidar",
+                "radar"
+            ],
+            "access": "readwrite"
+        },
+        "rsd-car@tropos.de": {
+            "password_hash": "sha256:f534ca78979286640ae86c43277dbaa17aa2046c7cc8d14615fc1827f533b9d3:11b3a943008e503ff2abe2ad1af80c9f768a12fdb5d7804514cc11db119cb26b",
+            "salt": "11b3a943008e503ff2abe2ad1af80c9f768a12fdb5d7804514cc11db119cb26b"
+            "class_edit_roles": [
+                "radiation"
+            ],
+            "access": "readwrite"
+        },
+        "test": {
+            "password_hash": "sha256:8c9f4cc2b46499c22b51337a4122d5162dde124348bf3b0d781ab1bc93b9dffb:ed19a05f09271c165cb23ea6562cbfc261bea59ab8fd55b8c0ebd28fa94138e1",
+            "salt": "ed19a05f09271c165cb23ea6562cbfc261bea59ab8fd55b8c0ebd28fa94138e1",
+            "class_edit_roles": [
+                "radiation"
+            ],
+            "access": "readwrite"
+        }
     }
-  }
 }

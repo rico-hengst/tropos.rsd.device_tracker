@@ -59,7 +59,7 @@ Assumption:
 1. Clone the repo
 
    ```bash
-   git clone https://github.com:rico-hengst/tropos.rsd.device_tracker.git <your_project_directory>
+   git clone https://github.com/rico-hengst/tropos.rsd.device_tracker.git <your_project_directory>
 
    # enter directory
    cd <your_project_directory>

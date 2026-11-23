@@ -9,7 +9,7 @@
       ],
       "access": "readwrite"
     },
-    "rsd-car": {
+    "rsd-car@tropos.de": {
       "password_hash": "sha256:bbfc1ca7f565c341d5e1a1ca046ee1c574879bc6e292c0da28e3b58e569e16a1:61729570d258584d455624b0f8323f1276bb6c038a5b04fd85e5ce996ff7e28c",
       "salt": "61729570d258584d455624b0f8323f1276bb6c038a5b04fd85e5ce996ff7e28c",
       "class_edit_roles": [

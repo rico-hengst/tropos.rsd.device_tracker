@@ -227,7 +227,7 @@ def filter_created(data,my_filter):
             if("campaign" in my_filter):
                 if ( keys_exists(history_record,"campaign") and re.match(my_filter["campaign"], history_record["campaign"], re.IGNORECASE)):
                     matched_requests.append({"campaign":history_record["campaign"]})
-                    logger.debug("check campaign match: " + history_record["campaign"])
+                    logger.debug("check campaign match: " + str(history_record["campaign"]) )
                 else:
                     nonmatched_requests.append({"campaign":""}) 
                     logger.debug("check campaign no match, delete")
@@ -241,7 +241,7 @@ def filter_created(data,my_filter):
 
                     if flag_platform:
                         matched_requests.append({"platform":my_filter["platform"]})
-                        logger.debug("check platform match: " + history_record["platform"])
+                        logger.debug("check platform match: " + str(history_record["platform"]) )
                     else:
                         nonmatched_requests.append({"platform":my_filter["platform"]})
                         logger.debug("check platform no match, delete " + my_filter["platform"])

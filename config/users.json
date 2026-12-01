@@ -11,7 +11,7 @@
         },
         "rsd-car@tropos.de": {
             "password_hash": "sha256:f534ca78979286640ae86c43277dbaa17aa2046c7cc8d14615fc1827f533b9d3:11b3a943008e503ff2abe2ad1af80c9f768a12fdb5d7804514cc11db119cb26b",
-            "salt": "11b3a943008e503ff2abe2ad1af80c9f768a12fdb5d7804514cc11db119cb26b"
+            "salt": "11b3a943008e503ff2abe2ad1af80c9f768a12fdb5d7804514cc11db119cb26b",
             "class_edit_roles": [
                 "radiation"
             ],

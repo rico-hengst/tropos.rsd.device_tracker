@@ -227,7 +227,7 @@ def filter_created(data,my_filter):
             if("campaign" in my_filter):
                 if ( keys_exists(history_record,"campaign") and re.match(my_filter["campaign"], history_record["campaign"], re.IGNORECASE)):
                     matched_requests.append({"campaign":history_record["campaign"]})
-                    logger.debug("check campaign match: " + history_record["campaign"])
+                    logger.debug("check campaign match: " + str(history_record["campaign"]) )
                 else:
                     nonmatched_requests.append({"campaign":""}) 
                     logger.debug("check campaign no match, delete")
@@ -241,7 +241,7 @@ def filter_created(data,my_filter):
 
                     if flag_platform:
                         matched_requests.append({"platform":my_filter["platform"]})
-                        logger.debug("check platform match: " + history_record["platform"])
+                        logger.debug("check platform match: " + str(history_record["platform"]) )
                     else:
                         nonmatched_requests.append({"platform":my_filter["platform"]})
                         logger.debug("check platform no match, delete " + my_filter["platform"])
@@ -298,8 +298,6 @@ def filter_created(data,my_filter):
 def select_history(my_filter):
     # read json file
     
-    json_file= "../config/device_tracker.json"
-    json_file= "../config/device_tracker_imported.json"
     json_file = APP_CONFIG_PATH_CONTENT["device_tracker_file"]
 
     logger.info("Start query from json_file: " + json_file)
@@ -327,8 +325,7 @@ def select_history(my_filter):
 
 @timer
 def select_calibration(my_filter):
-    json_file= "../config/device_tracker.json"
-    json_file= "../config/device_tracker_imported.json"
+
     json_file = APP_CONFIG_PATH_CONTENT["device_tracker_file"]
 
     logger.info("Start query from json_file: " + json_file)
@@ -391,7 +388,6 @@ def select_calibration(my_filter):
 # * class(es) level0 -> scan of all metadata records
 @timer
 def get_lookup_content(keyword):
-    json_file= "../config/device_tracker_imported.json"
     json_file = APP_CONFIG_PATH_CONTENT["device_tracker_file"]
 
     logger.info("Start get_lookup_content of " + keyword + ": " + json_file)

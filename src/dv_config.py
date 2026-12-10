@@ -5,6 +5,8 @@ import functools
 import logging
 from logging.handlers import TimedRotatingFileHandler
 
+SRC_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__)))
+
 # helper to get loglevel from ENV
 def _resolve_level(default=logging.INFO):
     raw = os.getenv(default, "").strip().upper()
@@ -79,15 +81,32 @@ def get_APP_CONFIG_PATH():
             with open(os.getenv("APP_CONFIG_PATH"), 'r') as file:
                 APP_CONFIG_PATH_CONTENT = json.load(file)
                 
+            # Reset user_credentials_file: if "/..." is absolute else srcdir + user_credentials_file = relative
+            if "user_credentials_file" in APP_CONFIG_PATH_CONTENT and not os.path.isabs( APP_CONFIG_PATH_CONTENT["user_credentials_file"] ): # = relative path
+                APP_CONFIG_PATH_CONTENT["user_credentials_file"] = SRC_DIR + "/" + APP_CONFIG_PATH_CONTENT["user_credentials_file"]
+                print("make user_credentials_file with absolut path " + APP_CONFIG_PATH_CONTENT["user_credentials_file"] )
+                
             if "user_credentials_file" not in APP_CONFIG_PATH_CONTENT or not os.path.isfile(APP_CONFIG_PATH_CONTENT["user_credentials_file"]):
                 print("user_credentials_file not exists: " + APP_CONFIG_PATH_CONTENT["user_credentials_file"] )
                 exit()
+                
+            # Reset logfile: if "/..." is absolute else srcdir + logfile = relative
+            if "logfile" in APP_CONFIG_PATH_CONTENT and not os.path.isabs( APP_CONFIG_PATH_CONTENT["logfile"] ): # = relative path
+                APP_CONFIG_PATH_CONTENT["logfile"] = SRC_DIR + "/" + APP_CONFIG_PATH_CONTENT["logfile"]
+                print("make logfile with absolut path " + APP_CONFIG_PATH_CONTENT["logfile"] )
+                
             if "logfile" not in APP_CONFIG_PATH_CONTENT:
                 print("logfile not exists: " + APP_CONFIG_PATH_CONTENT["logfile"] )
                 exit()
             elif not os.path.isfile(APP_CONFIG_PATH_CONTENT["logfile"]):
                 with open(APP_CONFIG_PATH_CONTENT["logfile"], mode='w') as f:
                     f.write("")
+                    
+            # Reset device_tracker_file: if "/..." is absolute else srcdir + device_tracker_file = relative
+            if "device_tracker_file" in APP_CONFIG_PATH_CONTENT and not os.path.isabs( APP_CONFIG_PATH_CONTENT["device_tracker_file"] ): # = relative path
+                APP_CONFIG_PATH_CONTENT["device_tracker_file"] = SRC_DIR + "/" + APP_CONFIG_PATH_CONTENT["device_tracker_file"]
+                print("make device_tracker_file with absolut path " + APP_CONFIG_PATH_CONTENT["device_tracker_file"] )
+                
             if "device_tracker_file" not in APP_CONFIG_PATH_CONTENT or not os.path.isfile(APP_CONFIG_PATH_CONTENT["device_tracker_file"]):
                 print("device_tracker_file not exists: " + APP_CONFIG_PATH_CONTENT["device_tracker_file"] )
                 exit()

@@ -34,7 +34,7 @@
 
 <!-- ABOUT THE PROJECT -->
 ## About The Project
-[![Python][python.org]][python-url] [![Flask][flask.python]][flask-url] [![Bootstrap][Bootstrap.com]][Bootstrap-url] [![JQuery][JQuery.com]][JQuery-url]
+[![Python][python.org]][python-url] [![Flask][flask.python]][flask-url] [![Bootstrap][Bootstrap.com]][Bootstrap-url] [![s][D3.js]][D3-url]
 
 
 Device tracker is the name of a Python Flask App that provide some services to track the location history of mobile research devices.
@@ -58,41 +58,116 @@ Assumption:
 
 1. Clone the repo
 
-   ```sh
-   git clone https://github.com:rico-hengst/tropos.rsd.device_tracker.git
+   ```bash
+   git clone https://github.com/rico-hengst/tropos.rsd.device_tracker.git <your_project_directory>
+
+   # enter directory
+   cd <your_project_directory>
    ```
 2. Install Python env and packages
+    * via conda
 
-   ```sh
+   ```bash
+   # create python env and install packages
    conda create --name myenv --file environment.yml
+
+   # activate env
+   conda activate myenv
+   ```
+
+   * via venv
+
+   ```bash
+   # Create a new venv
+   python -m venv myenv
+
+   # Activate it
+   source myenv/bin/activate
+
+   # Install from requirements
+   pip install -r requirements.txt
    ```
 
 ### Config
 
-* default config file: config/dv.config
-* you can use the file as it is or create another one somewhere else
-    * make sure that the content and structure is based on the default config
-* when starting the application, the ENV variable "APP_CONFIG_PATH" should be exported
+* Default config file: ```config/dv.config```
+  * you can use the file as it is or create another one somewhere else
+  * make sure that the content and structure is based on the default config
+  * the config file contains preference about the logging and the name path name of the device tracker data file, etc.
+  ```json
+  {
+      "user_credentials_file"   : "../config/users.json",
+      "device_tracker_file"     : "../config/device_tracker_imported.json",
+      "logfile"                 : "../log/lucky.log",
+      "loglevel_STDOUT"         : "DEBUG",
+      "loglevel_LOGFILE"        : "DEBUG"
+  }
+  ```
+* When starting the application, the ENV variable "APP_CONFIG_PATH" should be exported
     * that ENV variable contains the name of the config file that will be used
-    * the config file contains preference about the logging and the name path name of the device tracker data file, etc.
+
+* The user management is based on the ```user_credential_file```, in principle two user groups exists: admin, default user(s).
+  * The add/edit options of device tracker records will be administed by the ```class_edit_roles``` as individual user access right. The user is able to add/edit devices, history, and calibration records if his  ```class_edit_roles``` contains the related ```class```[0] attribute (see metadata sub-record at the full json example somes lines below).
+  ```json
+  {
+    "users": {
+      "admin": {
+        "password_hash": "sha256:...",
+        "salt": "...",
+        "class_edit_roles": [
+          "lidar",
+          "radar",
+          ...
+        ],
+        "access": "readwrite"
+      },
+      "rsd-car": {
+        ...
+      },
+      ...
+  ```
+  * Please make sure that a user "admin" exists. Some add features are tailored to this user.
+
+**NOTE**: in case of live application do modify the name of the ```config file``` and the name of the ```user_credentials_file``` and make sure that files are not part of that repository
 
 
 ### Usage: Start the application
 
 * local test server
 
-    ```sh
-    export APP_CONFIG_PATH=../config/dv.config; flask --debug --app dv_app.py run --host 0.0.0.0 --port 5555
-    ```
-* via unicorn
+```bash
+# enter directory
+cd <your_project_directory>/src
 
+# execute flask application
+export APP_CONFIG_PATH=../config/dv.config; flask --debug --app dv_app.py run --host 0.0.0.0 --port 5555
+```
+* via system service file
+
+```bash
+cd <your_project_directory>/src/system.d_service
+
+# follow the instructions to install service unit file: test server or unicorn balancer
+# get help
+./create_systemd_service.sh -h
+
+# create service file
+./create_systemd_service.sh ...
+
+# follow the instructions to install the service
+```
 
 
 
 ### Usage: Import
-Import device tracker data from old TROPOS device tracker.
+Import device tracker records from old TROPOS device tracker.
 
-```export APP_CONFIG_PATH=../config/dv.config; python importer.py```
+Keep in mind, the script will overwrite **already existing device records** in the device_tracker_improved appplication by the device records with the identic key names taken from the old device tracker [rsd2 device tracker](https://rsd2.tropos.de/device-tracking/api).
+
+```bash
+cd <your_project_directory>/src
+export APP_CONFIG_PATH=../config/dv.config; python importer.py
+```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -103,10 +178,39 @@ Import device tracker data from old TROPOS device tracker.
     * via cmd: ```export APP_CONFIG_PATH=../config/dv.config; python -c "import fhelper; fhelper.add_user('testuser','my_password')"```
 
 
+### Usage: API
+
+Via the API you will get a reduced list of devices and their filtered history records.
+Each returned device includes all related metadata and all related calibration records.
+
+The API output options are
+* json format [http???/api-json](http://127.0.0.1:5555/api-json)
+* visualisation [http???/api-vis](http://127.0.0.1:5555/api-vis)
+* html rendered table [http???/api-tab](http://127.0.0.1:5555/api-tab)
+
+The API keywords are (\*=case in-sensitive, match substring) :
+* device\*
+* locationname\*
+* country
+* campaign\*
+* platform\*
+* uuid (device->history)
+* class0\* (check first element in class array)
+* class\* (check all elements in array)
+* pid\* (dervice pid)
+* date
+    * case single date: date=2026-11-17+18%3A24
+    * case two dates: date=2026-11-17+18%3A24&date=2026-11-16+18%3A24
+
+
+
+
+
 ### Authors
 
-* AK [![ORCID iD](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0006-0981-5865)
 * RH [![ORCID iD](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0000-0001-8994-5868)
+* AK [![ORCID iD](https://img.shields.io/badge/-ORCID-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0006-0981-5865)
+
 
 
 
@@ -114,7 +218,7 @@ Import device tracker data from old TROPOS device tracker.
 ### Copyright and license [![GNU V3][license.shield]][license-url]
 This application is free software, licensed under GNU v3.0.
 
-## Details
+## Appendix
 
 ### Data structure
 
@@ -124,39 +228,51 @@ An API is provided to access the data, see later on.
 * Each record of the data has a key with the unique keyname of the device.
 ```json
 {
-    "device_keyname":
-      {
+    "<device_keyname>":
+    {
         "calibration": [],
         "history": [],
-        "metadata": {  }
-      }
+        "metadata": { }
+    }
 }
 ```
 
-* The device record consists of three parts.
-    * The metadata part contains several common info to the device. The structure of the metadata part is defined at [config/schema_device.json](config/schema_device.json).
-      * keep in mind to put one or multiple serial number(s) of the device to the sub-dict
-```
-metadata.device_model.serial:
-  {
-          "MyUniqueLabel":"1239943DH991",
-          "SerialID":"PL213441",
-       ...
-  }
-```
-      * keep in mind to put one or multiple owner related id's ore inventory numbers to the sub-dict
-```
-metadata.owner.inv:
-        {
-             "MyUniqueLabel":"888131",
-             ...
-        }
-      ```
-    * The history part contains a list of location information where the instrument took the measurements. The structure of the history record is defined at [config/schema_history.json](config/schema_history.json).
-    * The calibration part contains a list of already realized calibrations of the device. The structure of the calibration record is defined at [config/schema_calibration.json](config/schema_calibration.json).
-* Example
-
+* The metadata sub-record contains several common info to the device. The structure of the metadata part is defined at [config/schema_device.json](config/schema_device.json).
 ```json
+"metadata":
+{
+    "class":                [ARRAY of STRINGS],
+    "created":              TIMESTAMP,
+    "description":           STRING,
+    "device_manufacturer" : {},
+    "device_model":         {},
+    "is_platforn":          BOOLEAN,
+    "name":                 STRING,
+    "owner":                {}
+}
+```
+* the structure of the metadata sub-sub-records ```device_manufacturer, device_model, owner``` you will find at the data structure example below
+* to provide and label multiple unique serial and inventory numbers, the keys ```metadata.device_model.serial, metadata.owner.inv``` should be used in that way
+```json
+# metadata.device_model.serial:
+{
+    "MyUniqueLabel":"1239943DH991",
+    "SerialID":"PL213441",
+       ...
+}
+```
+```json
+# metadata.owner.inv:
+{
+    "MyUniqueLabel":"888131",
+    ...
+}
+```
+* The history part contains a list of location information where the instrument took the measurements. The structure of the history record is defined at [config/schema_history.json](config/schema_history.json).
+* The calibration part contains a list of already realized calibrations of the device. The structure of the calibration record is defined at [config/schema_calibration.json](config/schema_calibration.json).
+* Example
+```json
+# full example of a single device record
 {
     "ms-21_sn445566a": {
         "metadata": {
@@ -296,3 +412,5 @@ metadata.owner.inv:
 [python-url]: https://www.python.org/
 [flask.python]: https://img.shields.io/badge/Python-flask-blue
 [flask-url]: https://github.com/pallets/flask
+[D3.js]: https://img.shields.io/badge/D3.JS-%23000000.svg?style=flat&logo=D3&logoColor=#ff823e
+[D3-url]: https://d3js.org/

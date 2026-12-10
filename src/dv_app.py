@@ -50,6 +50,38 @@ app = Flask(__name__,
             static_folder=os.path.join(BASE_DIR, "static"),)
 app.secret_key = secrets.token_hex(32)  # Secure random secret key
 
+
+# (A3) Flask Reverse Proxy
+if "reverse_proxy_subpage_name" in APP_CONFIG_PATH_CONTENT and len(APP_CONFIG_PATH_CONTENT["reverse_proxy_subpage_name"]) >1:
+    class ReverseProxied(object): ## for fixing url_for problems when using reversed proxy (source: https://blog.macuyiko.com/post/2016/fixing-flask-url_for-when-behind-mod_proxy.html)
+
+        def __init__(self, app, script_name=None, scheme=None, server=None):
+            self.app = app
+            self.script_name = script_name
+            self.scheme = scheme
+            self.server = server
+
+        def __call__(self, environ, start_response):
+            script_name = environ.get('HTTP_X_SCRIPT_NAME', '') or self.script_name
+            if script_name:
+                environ['SCRIPT_NAME'] = script_name
+                path_info = environ['PATH_INFO']
+                if path_info.startswith(script_name):
+                    environ['PATH_INFO'] = path_info[len(script_name):]
+            scheme = environ.get('HTTP_X_SCHEME', '') or self.scheme
+            if scheme:
+                environ['wsgi.url_scheme'] = scheme
+            server = environ.get('HTTP_X_FORWARDED_SERVER', '') or self.server
+            if server:
+                environ['HTTP_HOST'] = server
+            return self.app(environ, start_response)
+    
+    app.wsgi_app = ReverseProxied(app.wsgi_app, script_name=APP_CONFIG_PATH_CONTENT["reverse_proxy_subpage_name"]) ## for fixing url_for problems when using reversed proxy
+    logger.info("Set reverse proxy: " + APP_CONFIG_PATH_CONTENT["reverse_proxy_subpage_name"])
+
+
+
+
 # create string_datetime_filter
 def format_string_datetime(value):
     # "2022-06-30T13:54:01Z" -> "2022-06-30 13:54"

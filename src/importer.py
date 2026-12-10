@@ -8,7 +8,7 @@ import requests
 import re
 import pandas as pd
 
-
+# import local modules and init
 import dv_config
 # set logger
 logger = dv_config.setup_logger()
@@ -16,9 +16,13 @@ logger = dv_config.setup_logger()
 APP_CONFIG_PATH_CONTENT = dv_config.get_APP_CONFIG_PATH()
 
 # call script
-# export DV_ENV=../config/dv.config;python importer.py 
+# export APP_CONFIG_PATH=../config/dv.config; python importer.py
 
 def main():
+    import sys
+    if sys.version_info < (3, 11):
+        logger.error("Python 3.11 or higher is required. Current version: {sys.version}")
+        sys.exit(1)
     uri = "http://rsd2.tropos.de/device-tracking/api?device=arielle"
     try:
         uResponse = requests.get(uri)

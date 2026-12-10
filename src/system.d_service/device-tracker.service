@@ -1,0 +1,17 @@
+[Unit]
+Description=device-tracker Flask Application
+After=network.target
+
+[Service]
+Type=simple
+User=hengst
+WorkingDirectory=/home/hengst/ownCloud_hengst@tropos.de@owncloud.gwdg.de/scripte/python/device_tracker/src
+Environment=APP_CONFIG_PATH=/home/hengst/ownCloud_hengst@tropos.de@owncloud.gwdg.de/scripte/python/device_tracker/config/dv.config
+ExecStart=/usr/bin/flask --debug --app dv_app.py run --host 0.0.0.0 --port 5555
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

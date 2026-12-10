@@ -11,6 +11,8 @@ import pandas as pd
 
 
 import dv_config
+# provide timer function
+from dv_config import timer
 # set logger
 logger = dv_config.setup_logger()
 # get ENV variables
@@ -30,6 +32,7 @@ def json_file():
 
 
 # push the user input into the expected format
+@timer
 def prepare_add_device(myrequests):
     logger.info("Start of device record prep")
     
@@ -187,6 +190,7 @@ def prepare_add_device(myrequests):
         
     
 # push the user input into the expected format
+@timer
 def prepare_add_history(myrequests):
     
     # check if request_mode is edit/add
@@ -349,6 +353,7 @@ def prepare_add_history(myrequests):
 
 
 # push the user input into the expected format
+@timer
 def prepare_add_calibration(myrequests):
     # check if request_mode is edit/add
     if "requested_mode" in myrequests and myrequests["requested_mode"] != "add" and myrequests["requested_mode"] != "edit":
@@ -436,7 +441,8 @@ def prepare_add_calibration(myrequests):
         "message" : {"type":"warning","message":"Returned json ok"}
     }
 
-
+# add calibration
+@timer
 def add_calibration(myrequests):
     
     logger.info("Start: Add history record")
@@ -493,8 +499,8 @@ def add_calibration(myrequests):
             
 
 
-
-
+# add history record
+@timer
 def add_history(myrequests):
     
     logger.info("Start: Add history record")
@@ -599,8 +605,8 @@ def add_history(myrequests):
             
             
 
-        
-        
+# add device record
+@timer
 def add_device(myrequests):
     
     
@@ -679,6 +685,5 @@ def add_device(myrequests):
 
 
     logger.info("End: Add device record")
-
 
 

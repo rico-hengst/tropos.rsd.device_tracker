@@ -1,0 +1,18 @@
+[Unit]
+Description=device_tracker_improved flask web application
+After=network.target
+
+[Service]
+Type=simple
+User=hengst
+WorkingDirectory=/home/hengst/ownCloud_hengst@tropos.de@owncloud.gwdg.de/scripte/python/device_tracker/src
+Environment="PATH=/home/hengst/.anaconda3/envs/p3.11_flask/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"
+Environment="APP_CONFIG_PATH=/home/hengst/ownCloud_hengst@tropos.de@owncloud.gwdg.de/scripte/python/device_tracker/src/../config/dv.config"
+ExecStart=/bin/bash -lc 'flask --app dv_app.py run --host 0.0.0.0 --port 3333'
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

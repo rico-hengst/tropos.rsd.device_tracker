@@ -1,5 +1,7 @@
 import os
 import json
+import time
+import functools
 import logging
 from logging.handlers import TimedRotatingFileHandler
 
@@ -101,3 +103,42 @@ def get_APP_CONFIG_PATH():
         exit()
     
     
+# decorator function wrapper to get execution time
+# Usage with options:
+# ```python
+# @timer(level=logging.DEBUG)
+# def my_function():
+    # ...
+def timer(func=None, *, level=logging.INFO):
+    def decorator(f):
+        @functools.wraps(f)
+        def wrapper(*args, **kwargs):
+            start = time.perf_counter()
+            result = f(*args, **kwargs)
+            duration = time.perf_counter() - start
+            logger = setup_logger()
+            logger.log(level, f"### - execution time of {f.__module__}.{f.__name__} : {duration:.4f}s")
+            return result
+        return wrapper
+    
+    if func is None:
+        return decorator
+    return decorator(func)
+
+
+# Async version
+def async_timer(func=None, *, level=logging.INFO):
+    def decorator(f):
+        @functools.wraps(f)
+        async def wrapper(*args, **kwargs):
+            start = time.perf_counter()
+            result = await f(*args, **kwargs)
+            duration = time.perf_counter() - start
+            logger = setup_logger()
+            logger.log(level, f"### - execution time of {f.__module__}.{f.__name__} : {duration:.4f}s")
+            return result
+        return wrapper
+    
+    if func is None:
+        return decorator
+    return decorator(func)

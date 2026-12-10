@@ -8,6 +8,8 @@ import maskpass  # importing maskpass library
 
 import selector
 import dv_config
+# provide timer function
+from dv_config import timer
 # set logger
 logger = dv_config.setup_logger()
 # get ENV variables
@@ -22,11 +24,13 @@ USER_CREDENTIALS = SRC_DIR + "/" + APP_CONFIG_PATH_CONTENT["user_credentials_fil
 
 
 # Function to generate salt
+@timer
 def generate_salt(length=64):
     """Generate a random salt for password hashing"""
     return secrets.token_hex(length // 2)
 
 # Function to hash password with salt
+@timer
 def hash_password(password, salt):
     """Hash password using SHA256 with salt"""
     salted_password = password + salt
@@ -34,6 +38,7 @@ def hash_password(password, salt):
     return f"sha256:{password_hash}:{salt}"
 
 # Function to verify password
+@timer
 def verify_password(password, stored_hash):
     """Verify password against stored hash"""
     try:
@@ -57,6 +62,7 @@ def verify_password(password, stored_hash):
         return False
 
 # Function to load users from JSON file
+@timer
 def load_users():
     """Load users from JSON file"""
     try:
@@ -70,6 +76,7 @@ def load_users():
         return {}
 
 # Function to find user by username
+@timer
 def find_user(username):
     """Find user by username"""
     users = load_users()
@@ -77,12 +84,14 @@ def find_user(username):
     return users.get(username)
 
 # Function to check if username exists
+@timer
 def username_exists(username):
     """Check if username exists in the system"""
     users = load_users()
     return username in users
 
 # Function to add a new user (for registration)
+@timer
 def add_user(username, password):
     """Add a new user to the system"""
     users = load_users()
@@ -116,6 +125,7 @@ def add_user(username, password):
         return False, message
 
 # Initialize with some test users (optional - for first run)
+@timer
 def initialize_users():
     """Initialize users with secure password hashing"""
     if not os.path.exists(USER_CREDENTIALS):
@@ -141,6 +151,7 @@ def initialize_users():
 
 
 # admin tool to register user or reset password
+@timer
 def register_user_or_set_password(username):
     if not os.path.exists(USER_CREDENTIALS):
         logger.warning("Register: No data about users!")
@@ -191,6 +202,7 @@ def register_user_or_set_password(username):
         
 
 # get roles from user
+@timer
 def get_roles(username):
     user = find_user(username)
     
@@ -207,6 +219,7 @@ def get_roles(username):
         })
     
 # get_signed_user
+@timer
 def get_signed_user(username):
     
     return get_roles(username)
@@ -218,6 +231,7 @@ def get_signed_user(username):
 #### fhelper.purify_dict_v2({"key1":"value1","key2":"","date_a":["","2012-01-02"], "date_b":["","","",""]})
 #### returns: {'key1': 'value1', 'date_a': ['2012-01-02']}
 ############
+@timer
 def purify_dict_v2(my_dict):
     logger.debug("purify dict")
     my_dict2={}

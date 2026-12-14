@@ -150,8 +150,8 @@ input::placeholder {
                                     </div>
                                     
                                     <div class="mb-3">
-                                        <label for="exampleFormControlInput8" class="form-label">Device model purchase date</label>
-                                        <input name="metadata.device_model.purchased" class="form-control form-control-sm" id="exampleFormControlInput8" placeholder="e.g: 2020-09-18" 
+                                        <label for="datetimepicker1" class="form-label">Device model purchase date</label>
+                                        <input name="metadata.device_model.purchased" class="form-control form-control-sm" id="datetimepicker1" placeholder="e.g: 2020-09-18" 
                                             value="{% if device_keyname %}{{devices[device_keyname]["metadata"]["device_model"]["purchased"]}}{% endif %}"
                                             type="text" >
                                     </div>
@@ -266,7 +266,21 @@ input::placeholder {
 {% endblock %}
 
 {% block javascript %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='lib/datetimepicker-master/jquery.datetimepicker.css') }}" />
+<script src="{{ url_for('static', filename='lib/jquery-ui-1.14.2.custom/jquery-ui.min.js') }}"></script>
+<script src="{{ url_for('static', filename='lib/datetimepicker-master/build/jquery.datetimepicker.full.min.js') }}"></script>
+
 <script>
+    $(document).ready(function() {
+        $.datetimepicker.setLocale('en');
+        $('#datetimepicker1').datetimepicker({
+            format:'Y-m-d H:i',
+            lang:'en'
+        }
+        );
+    });
+    
     // append info to all form labels, if form elements are required
     // important: form elements must have an id:: id="exampleFormControlInput11"
     // important: label must have an for to the related form element id: for="exampleFormControlInput11"

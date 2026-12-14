@@ -7,12 +7,158 @@
     {% endif %}
 {% endmacro %}
 
+{% macro get_modal_device(device_dict, myindex, devicename) %} 
+{% set my_icon = '<i class="material-icons">visibility</i>' %}
+<span class=""
+    onmouseover="this.style.background='rgba(255,72,165,0.7)'; this.innerHTML='{{ my_icon }} Click ...'" onmouseout="this.style.background='';this.innerHTML='{{ my_icon }}'"
+    data-bs-toggle="modal" data-bs-target="#MODAL_{{devicename}}">
+    {{ my_icon|safe }}
+</span>
+<!-- Modal -->
+<div class="modal fade" id="MODAL_{{devicename}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between">
+                <div class="fs-4 modal-title fs-5">Device</div>
+                <div class="fw-normal badge text-bg-secondary fs-6N">{{devicename}}</div>
+                <div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+            </div>
+            <div class="modal-body">
+                <p class="fs-5">Manufacturer</p>
+                
+                <table class="table table-sm table-hover">
+                    <tbody>
+                        {% if "name" in device_dict.metadata.device_manufacturer  %}
+                            <tr>
+                                <td class="text-secondary">Name</td>
+                                <td style="text-align: right;">{{device_dict.metadata.device_manufacturer.name}}</td>
+                            </tr>
+                        {% endif %}
+                        {% if "address" in device_dict.metadata.device_manufacturer  %}
+                            <tr>
+                                <td class="text-secondary">Address</td>
+                                <td style="text-align: right;">{{device_dict.metadata.device_manufacturer.address}}</td>
+                            </tr>
+                        {% endif %}
+                        {% if "contact" in device_dict.metadata.device_manufacturer  %}
+                            <tr>
+                                <td class="text-secondary">Contact</td>
+                                <td style="text-align: right;">{{device_dict.metadata.device_manufacturer.contact}}</td>
+                            </tr>
+                        {% endif %}
+                        
+                    </tbody>
+                </table>
+                
+                <hr class="my-4 border-pinky border-2 opacity-100">
+                <p class="fs-5">Model</p>
+                
+                <table class="table table-sm table-hover">
+                    <tbody>
+                        {% if "name" in device_dict.metadata.device_model  %}
+                            <tr>
+                                <td class="text-secondary">Name</td>
+                                <td style="text-align: right;">{{device_dict.metadata.device_model.name}}</td>
+                            </tr>
+                        {% endif %}
+                        {% if "description" in device_dict.metadata.device_model  %}
+                            <tr>
+                                <td class="text-secondary">Description</td>
+                                <td style="text-align: right;">{{device_dict.metadata.device_model.description}}</td>
+                            </tr>
+                        {% endif %}
+                        {% if "pid" in device_dict.metadata.device_model  %}
+                            <tr>
+                                <td class="text-secondary">Pid</td>
+                                <td style="text-align: right;">
+                                    {% if device_dict.metadata.device_model.pid|string_is_url %}
+                                        <a href="{{ device_dict.metadata.device_model.pid }}"><i class="material-icons">link</i></a>
+                                    {% else %}
+                                        {{ device_dict.metadata.device_model.pid }}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endif %}
+                        {% if "purchased" in device_dict.metadata.device_model  %}
+                            <tr>
+                                <td class="text-secondary">Purchased</td>
+                                <td style="text-align: right;">{{device_dict.metadata.device_model.purchased[0:10]}}</td>
+                            </tr>
+                        {% endif %}
+                        {% if "serial" in device_dict.metadata.device_model  %}
+                            {% if device_dict.metadata.device_model.serial is mapping  %}
+                                <tr class="table-dark">
+                                    <td colspan="2">Serial(s)</td>
+                                </tr>
+                                {% for key, value in device_dict.metadata.device_model.serial.items() %}
+                                    {% set serialkey_part0 = key|get_serial_part_of_keyname(separator="#",whichpart=0)%}
+                                    <tr>
+                                        <td class="text-secondary">{{serialkey_part0}}</td>
+                                        <td style="text-align: right;">{{value}}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% endif %}
+                        {% endif %}
+                        
+                    </tbody>
+                </table>
+                
+              
+                <hr class="my-4 border-pinky border-2 opacity-100">
+                <p class="fs-5">Owner</p>
+                
+                <table class="table table-sm table-hover">
+                    <tbody>
+                        {% if "name" in device_dict.metadata.owner  %}
+                            <tr>
+                                <td class="text-secondary">Name</td>
+                                <td style="text-align: right;">{{device_dict.metadata.owner.name}}</td>
+                            </tr>
+                        {% endif %}
+                        {% if "address" in device_dict.metadata.owner  %}
+                            <tr>
+                                <td class="text-secondary">Address</td>
+                                <td style="text-align: right;">{{device_dict.metadata.owner.address}}</td>
+                            </tr>
+                        {% endif %}
+                        {% if "contact" in device_dict.metadata.owner  %}
+                            <tr>
+                                <td class="text-secondary">Contact</td>
+                                <td style="text-align: right;">{{device_dict.metadata.owner.contact}}</td>
+                            </tr>
+                        {% endif %}
+                        {% if "inv" in device_dict.metadata.owner  %}
+                            {% if device_dict.metadata.owner.inv is mapping  %}
+                                <tr class="table-dark">
+                                    <td colspan="2">Inventory number(s)</td>
+                                </tr>
+                                {% for key, value in device_dict.metadata.owner.inv.items() %}
+                                    {% set serialkey_part0 = key|get_serial_part_of_keyname(separator="#",whichpart=0)%}
+                                    <tr>
+                                        <td class="text-secondary">{{serialkey_part0}}</td>
+                                        <td style="text-align: right;">{{value}}</td>
+                                    </tr>
+                                {% endfor %}
+                            {% endif %}
+                        {% endif %}
+                        
+                    </tbody>
+                </table>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endmacro %}
+
 
 {% macro get_modal_location(history, myindex, devicename) %} 
-<span class="" 
-    onmouseover="this.style.background='rgba(255,72,165,0.7)'" onmouseout="this.style.background=''"
+{% set my_icon = '<i class="material-icons">visibility</i>' %}
+<span class=""
+    onmouseover="this.style.background='rgba(255,72,165,0.7)'; this.innerHTML='{{ my_icon }} Click ...'" onmouseout="this.style.background='';this.innerHTML='{{ my_icon }}'"
     data-bs-toggle="modal" data-bs-target="#uuidMODAL_{{history.uuid}}">
-    <i class="material-icons">visibility</i>
+    {{ my_icon|safe }}
 </span>
 
 <!-- Modal -->
@@ -101,10 +247,11 @@
 {% endmacro %}
 
 {% macro get_modal_calibration(calibration, myindex, devicename) %} 
-<span class="" 
-    onmouseover="this.style.background='rgba(255,72,165,0.7)'" onmouseout="this.style.background=''"
+{% set my_icon = '<i class="material-icons">visibility</i>' %}
+<span class=""
+    onmouseover="this.style.background='rgba(255,72,165,0.7)'; this.innerHTML='{{ my_icon }} Click ...'" onmouseout="this.style.background='';this.innerHTML='{{ my_icon }}'"
     data-bs-toggle="modal" data-bs-target="#uuidMODAL_{{calibration.uuid}}">
-    <i class="material-icons">visibility</i>
+    {{ my_icon|safe }}
 </span>
 
 <div class="modal fade" id="uuidMODAL_{{calibration.uuid}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">

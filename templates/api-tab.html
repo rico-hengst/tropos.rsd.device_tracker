@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% block content %}
 {% from "_macro.html" import get_icon_is_mobile with context %}
+{% from "_macro.html" import get_modal_device with context %}
 {% from "_macro.html" import get_modal_location with context %}
 {% from "_macro.html" import get_modal_calibration with context %}
 
@@ -8,33 +9,33 @@
 <style>
 /* DivTable.com */
 .divTable{
-	display: table;
-	width: 100%;
+    display: table;
+    width: 100%;
 }
 .divTableRow {
-	display: table-row;
+    display: table-row;
 }
 .divTableHeading {
-	background-color: #EEE;
-	display: table-header-group;
+    background-color: #EEE;
+    display: table-header-group;
 }
 .divTableCell, .divTableHead {
-	border: 1px solid rgba(0,0,0,0.1);
-	display: table-cell;
-	padding: 6px 4px;
+    border: 1px solid rgba(0,0,0,0.1);
+    display: table-cell;
+    padding: 6px 4px;
 }
 .divTableHeading {
-	background-color: #EEE;
-	display: table-header-group;
-	font-weight: bold;
+    background-color: #EEE;
+    display: table-header-group;
+    font-weight: bold;
 }
 .divTableFoot {
-	background-color: #EEE;
-	display: table-footer-group;
-	font-weight: bold;
+    background-color: #EEE;
+    display: table-footer-group;
+    font-weight: bold;
 }
 .divTableBody {
-	display: table-row-group;
+    display: table-row-group;
 }
 
 
@@ -120,7 +121,7 @@ input::placeholder {
                                                 {% if "class" in device_dict.metadata and device_dict.metadata.class[0] in user.class_edit_roles %}
                                                     <a class="me-1" href="{{url_for('add_device', device=devicename, requested_mode='edit')}}"><i class="material-icons">mode_edit</i></a>
                                                 {% endif %}
-                                                <span class="fw-normal badge text-bg-secondary fs-6nnn">{{devicename}}</span>
+                                                {{ get_modal_device(device_dict, loop.index, devicename) }}  <span class="fw-normal badge text-bg-secondary fs-6nnn">{{devicename}}</span>
                                             </div>
                                         </div>
                                         <div class="card-body">
@@ -135,10 +136,10 @@ input::placeholder {
                                                     {% endfor %}
                                                     </td>
                                                 </tr>
-                                                {% if device_dict.metadata.device_manufacturer.name|length > 0 %}
+                                                {% if device_dict.metadata.name|length > 0 %}
                                                 <tr>
-                                                    <td class="text-secondary">Manufacturer</td>
-                                                    <td>{{device_dict.metadata.device_manufacturer.name}}</td>
+                                                    <td class="text-secondary">Name</td>
+                                                    <td>{{device_dict.metadata.name}}</td>
                                                 </tr>
                                                 {% endif %}
                                                 {% if device_dict.metadata.device_model.name|length > 0 %}
@@ -147,22 +148,11 @@ input::placeholder {
                                                     <td>{{device_dict.metadata.device_model.name}}</td>
                                                 </tr>
                                                 {% endif %}
-                                                {% if device_dict.metadata.device_model.pid|length > 0 %}
+                                                
+                                                {% if device_dict.metadata.created|length > 0 %}
                                                 <tr>
-                                                    <td class="text-secondary">PID</td>
-                                                    <td>
-                                                    {% if device_dict.metadata.device_model.pid|string_is_url %}
-                                                        <a href="{{ device_dict.metadata.device_model.pid }}"><i class="material-icons">link</i></a>
-                                                    {% else %}
-                                                        {{ device_dict.metadata.device_model.pid }}
-                                                    {% endif %}
-                                                    </td>
-                                                </tr>
-                                                {% endif %}
-                                                {% if device_dict.metadata.owner.name|length > 0 %}
-                                                <tr>
-                                                    <td class="text-secondary">Owner</td>
-                                                    <td>{{device_dict.metadata.owner.name}}</td>
+                                                    <td class="text-secondary">Created</td>
+                                                    <td>{{device_dict.metadata.created[0:10]}}</td>
                                                 </tr>
                                                 {% endif %}
                                             </table>
@@ -199,11 +189,7 @@ input::placeholder {
                                                                             {{calibration.certificate_issuance_date[0:10]}}
                                                                         {% endif %}
                                                                     </div>
-                                                                    <div class="divTableCell"  style="width:20%">
-                                                                        {% if "performed_at" in calibration %}
-                                                                            {{calibration.performed_at}}
-                                                                        {% endif %}
-                                                                    </div>
+                
                                                                 {% endif %}
                                                             </div>
                                                         {% endfor %}

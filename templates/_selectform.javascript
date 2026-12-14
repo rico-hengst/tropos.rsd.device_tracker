@@ -109,6 +109,24 @@
       container.querySelectorAll('textarea, select').forEach(function (el) {
         el.value = '';
       });
+    
+    // auto submit empty form
+    const form = document.getElementById('id_selector_form');
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    
+    // Show confirmation message in span #222 for 3 seconds
+    const msg = document.getElementById('id_clear_message');
+    if (msg) {
+      msg.textContent = ': form cleared';
+      msg.style.display = 'inline';   // or 'block' depending on your layout
+
+      //setTimeout(function () {
+        //msg.style.display = 'none';
+      //}, 80000);
+    }
+    
+    
+    
     });
     
     

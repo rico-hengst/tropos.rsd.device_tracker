@@ -49,8 +49,6 @@ app = Flask(__name__,
             static_folder=os.path.join(BASE_DIR, "static"),)
 app.secret_key = secrets.token_hex(32)  # Secure random secret key
 
-logger.info("Set reverse proxy?: " + APP_CONFIG_PATH_CONTENT["reverse_proxy_subpage_name"])
-
 # (A3) Flask Reverse Proxy
 if "reverse_proxy_subpage_name" in APP_CONFIG_PATH_CONTENT and len(APP_CONFIG_PATH_CONTENT["reverse_proxy_subpage_name"]) >1:
     class ReverseProxied(object): ## for fixing url_for problems when using reversed proxy (source: https://blog.macuyiko.com/post/2016/fixing-flask-url_for-when-behind-mod_proxy.html)
@@ -285,7 +283,9 @@ def add_history():
     else:
         username = session['username']
         user=fhelper.get_signed_user(username)
-        if not user["access"] == "readwrite":
+        
+        print(user)
+        if user["write_access"] is not True:
             referrer_url = request.referrer
             flash('Sorry, this page is user access readwrite only restricted', 'info')
             return redirect(url_for(referrer))

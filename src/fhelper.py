@@ -205,26 +205,41 @@ def register_user_or_set_password(username):
 
 # get roles from user
 @timer
-def get_roles(username):
+def get_roles(username, application):
     user = find_user(username)
+    
+    if not any(word in application for word in ["device_tracker", "logbook"]):
+        logger.warn("application " + application + " is not a valid application!")
+        return None
     
     
     if not user:
         return None
     else:
-        logger.debug("get roles of user: " + username)
-        devices = selector.get_lookup_content("devices")
-        return ({ 
-            "username"          : username,
-            "class_edit_roles"  : user["class_edit_roles"] if "class_edit_roles" in user else [] , 
-            "access"            : user["access"] if "access" in user else None
-        })
+        logger.debug("get roles of user: " + username + " @ " + application)
+        
+        # return ({ 
+            # "username"          : username,
+            # "class_edit_roles"  : user["class_edit_roles"] if "class_edit_roles" in user else [] , 
+            # "write_access"            : user["access"] if "access" in user else None
+        # })
+        
+        if application not in user:
+            logger.warn("User is not configured at application: " + username + " @ " + application)
+            return None
+        else:
+            userdict = {"username":username}
+            for key in user[application].keys():
+                userdict[key] = user[application][key]
+            
+            return userdict
+                    
     
 # get_signed_user
 @timer
 def get_signed_user(username):
     
-    return get_roles(username)
+    return get_roles(username, "device_tracker")
     
     
 ############

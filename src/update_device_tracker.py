@@ -367,8 +367,10 @@ def prepare_add_calibration(myrequests):
         }
         
     my_calibration_new = {
-        	"calibration_coefficient_uncertainties" : [float(x) for x in myrequests["calibration.calibration_coefficient_uncertainties"].split(",")] if "calibration.calibration_coefficient_uncertainties" in myrequests else [],
-            "calibration_coefficients"              : [float(x) for x in myrequests["calibration.calibration_coefficients"].split(",")] if "calibration.calibration_coefficients" in myrequests else [],
+            #"calibration_coefficient_uncertainties" : [float(x) for x in myrequests["calibration.calibration_coefficient_uncertainties"].split(",")] if "calibration.calibration_coefficient_uncertainties" in myrequests else [],
+            #"calibration_coefficients"              : [float(x) for x in myrequests["calibration.calibration_coefficients"].split(",")] if "calibration.calibration_coefficients" in myrequests else [],
+            "calibration_coefficient_uncertainties" : [str(x) for x in myrequests["calibration.calibration_coefficient_uncertainties"].split(",")] if "calibration.calibration_coefficient_uncertainties" in myrequests else [],
+            "calibration_coefficients"              : [str(x) for x in myrequests["calibration.calibration_coefficients"].split(",")] if "calibration.calibration_coefficients" in myrequests else [],
             "calibration_equation"                  : myrequests["calibration.calibration_equation"] if "calibration.calibration_equation" in myrequests else "",
             "certificate_id"                        : myrequests["calibration.certificate_id"] if "calibration.certificate_id" in myrequests else "",
             "certificate_issuance_date"             : datetime.datetime.strptime(myrequests["calibration.certificate_issuance_date"], '%Y-%m-%d %H:%M').strftime("%Y-%m-%dT%H:%M:%SZ") if "calibration.certificate_issuance_date" in myrequests else "",
@@ -377,7 +379,8 @@ def prepare_add_calibration(myrequests):
             "performed_by"                          : myrequests["calibration.performed_by"] if "calibration.performed_by" in myrequests else "",
             "performed_period_dates"                : [datetime.datetime.strptime(x, '%Y-%m-%d %H:%M').strftime("%Y-%m-%dT%H:%M:%SZ") for x in myrequests["calibration.performed_period_dates"]] if "calibration.performed_period_dates" in myrequests else [],
             "record_created_date"                   : datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "temperature_correction_coefficients"   : [float(x) for x in myrequests["calibration.temperature_correction_coefficients"].split(",")] if "calibration.temperature_correction_coefficients" in myrequests else [],
+            #"temperature_correction_coefficients"   : [float(x) for x in myrequests["calibration.temperature_correction_coefficients"].split(",")] if "calibration.temperature_correction_coefficients" in myrequests else [],
+            "temperature_correction_coefficients"   : [str(x) for x in myrequests["calibration.temperature_correction_coefficients"].split(",")] if "calibration.temperature_correction_coefficients" in myrequests else [],
             "temperature_correction_equation"       : myrequests["calibration.temperature_correction_equation"] if "calibration.temperature_correction_equation" in myrequests else "",
             "used_method"                           : myrequests["calibration.used_method"] if "calibration.used_method" in myrequests else "",
             "used_reference"                        : myrequests["calibration.used_reference"] if "calibration.used_reference" in myrequests else "",

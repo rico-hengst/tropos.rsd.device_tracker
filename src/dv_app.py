@@ -40,7 +40,6 @@ import update_device_tracker
 import selector
 
 
-
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
 
@@ -50,6 +49,7 @@ app = Flask(__name__,
             static_folder=os.path.join(BASE_DIR, "static"),)
 app.secret_key = secrets.token_hex(32)  # Secure random secret key
 
+logger.info("Set reverse proxy?: " + APP_CONFIG_PATH_CONTENT["reverse_proxy_subpage_name"])
 
 # (A3) Flask Reverse Proxy
 if "reverse_proxy_subpage_name" in APP_CONFIG_PATH_CONTENT and len(APP_CONFIG_PATH_CONTENT["reverse_proxy_subpage_name"]) >1:

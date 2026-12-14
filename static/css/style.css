@@ -164,6 +164,7 @@ Additional CSS to bootstrap 5.3
 .pinky {
     background-color:rgb(255,72,165)
 }
+.border-pinky {border-color:rgb(255,72,165)}
     
 .form-label {color:grey; font-size:90%}
 

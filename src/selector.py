@@ -112,7 +112,8 @@ def filter_created(data,my_filter):
     logger.info("Start filter created, check record headers")
     if ("device" in my_filter):
         for device_column_name in list(data.columns):
-            if re.match(my_filter["device"], device_column_name, flags=re.IGNORECASE):
+            if re.search( re.escape(my_filter["device"]), device_column_name, re.IGNORECASE):
+            #if re.match(my_filter["device"], device_column_name, flags=re.IGNORECASE):
                 logger.debug("Match device pattern: " + device_column_name)
             else:
                 logger.debug("Non match device pattern: " + device_column_name, " -- delete device column")
@@ -120,7 +121,6 @@ def filter_created(data,my_filter):
     # search full array of class
     if("class" in my_filter):
         for device_column_name in list(data.columns):
-
             if ( keys_exists(data[device_column_name].to_dict(),"metadata","class") and re.search( my_filter["class"], " ".join( data[device_column_name]["metadata"]["class"] ), flags=re.IGNORECASE) ):
                 logger.debug("Match class pattern: " + device_column_name + "matches the class pattern")
             else:
@@ -207,7 +207,7 @@ def filter_created(data,my_filter):
 
             
             if("locationname" in my_filter):
-                if ( keys_exists(history_record,"location","name") and re.match(my_filter["locationname"], history_record["location"]["name"], re.IGNORECASE) ):
+                if ( keys_exists(history_record,"location","name") and re.search( re.escape(my_filter["locationname"]), history_record["location"]["name"], re.IGNORECASE) ):
                     matched_requests.append({"locationname":history_record["location"]["name"]})  
                     logger.debug("check locationname match: " + history_record["location"]["name"])
                   
@@ -217,7 +217,7 @@ def filter_created(data,my_filter):
 
                     
             if("country" in my_filter):
-                if ( keys_exists(history_record,"location","country") and re.match(my_filter["country"], history_record["location"]["country"], re.IGNORECASE)) :
+                if ( keys_exists(history_record,"location","country") and re.search( re.escape(my_filter["country"]), history_record["location"]["country"], re.IGNORECASE)) :
                     matched_requests.append({"country":history_record["location"]["country"]})
                     logger.debug("check country match: " + history_record["location"]["country"])
                 else:
@@ -225,7 +225,7 @@ def filter_created(data,my_filter):
                     logger.debug("check country no match, delete " + my_filter["country"])
                     
             if("campaign" in my_filter):
-                if ( keys_exists(history_record,"campaign") and re.match(my_filter["campaign"], history_record["campaign"], re.IGNORECASE)):
+                if ( keys_exists(history_record,"campaign") and re.search( re.escape(my_filter["campaign"]), history_record["campaign"], re.IGNORECASE)):
                     matched_requests.append({"campaign":history_record["campaign"]})
                     logger.debug("check campaign match: " + str(history_record["campaign"]) )
                 else:
@@ -236,7 +236,7 @@ def filter_created(data,my_filter):
                 flag_platform = False
                 if "platform" in history_record:
                     for platform in history_record["platform"]:
-                        if (re.match(my_filter["platform"], platform, re.IGNORECASE)):
+                        if (re.search( re.escape(my_filter["platform"]), platform, re.IGNORECASE)):
                             flag_platform = True
 
                     if flag_platform:

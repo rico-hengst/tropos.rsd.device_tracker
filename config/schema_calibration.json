@@ -36,15 +36,15 @@
                 "calibration_equation"      : { "type": "string" },
                 "calibration_coefficients"  : {
                     "type":     "array",
-                    "items":    { "type": "number","minItems": 1, "$comment": "Array of calibration values"}
+                    "items":    { "type": "string","minItems": 1, "$comment": "Array of calibration values"}
                 },
                 "calibration_coefficient_uncertainties"                    : {
                     "type":     "array",
-                    "items":    { "type": "number","minItems": 1, "$comment": "Array of calibration values"}
+                    "items":    { "type": "string","minItems": 1, "$comment": "Array of calibration values"}
                 },
                 "temperature_correction_coefficients" : {
                     "type":     "array",
-                    "items":    { "type": "number","minItems": 1, "$comment": "Array of temperature_correction_coefficients"}
+                    "items":    { "type": "string","minItems": 1, "$comment": "Array of temperature_correction_coefficients"}
                 },
                 "temperature_correction_equation" : { "type": "string" }
           },

@@ -140,9 +140,12 @@ Assumption:
 cd <your_project_directory>/src
 
 # execute flask application
-export APP_CONFIG_PATH=../config/dv.config; flask --debug --app dv_app.py run --host 0.0.0.0 --port 5555
+
+export APP_CONFIG_PATH=../config/dv.config; flask --app dv_app.py --debug run --host 0.0.0.0 --port 5555
+
+
 ```
-* via system service file
+* as system service via system service file
 
 ```bash
 cd <your_project_directory>/src/system.d_service
